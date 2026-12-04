@@ -1,24 +1,64 @@
 {
   "subset": "FD001",
-  "validation_method": "80/20 engine-level split; final observed cycle per held-out engine",
-  "validation_engines": 20,
+  "target_cap_cycles": 125,
+  "validation_method": "5-fold GroupKFold by engine; one deterministic synthetic censored endpoint per validation engine with RUL sampled uniformly from 0..125",
+  "validation_seed": 42,
+  "validation_engines": 100,
   "validation": {
     "ridge": {
-      "mae": 4.443415916021362,
-      "rmse": 7.546622681148007,
-      "nasa_score": 18.44212000159895
+      "mae": 17.80517343027843,
+      "rmse": 21.146748575832333,
+      "r2": 0.6040512309316266,
+      "nasa_score": 1026.8281608995212
     },
     "random_forest": {
-      "mae": 1.8898110461760464,
-      "rmse": 2.202855657176574,
-      "nasa_score": 4.321944986166713
+      "mae": 13.23733258210044,
+      "rmse": 17.445843190934877,
+      "r2": 0.7305143012144323,
+      "nasa_score": 690.4944410604212
+    },
+    "extra_trees": {
+      "mae": 13.285447619047623,
+      "rmse": 17.499923675117007,
+      "r2": 0.7288409506286821,
+      "nasa_score": 774.302700332978
     }
   },
+  "validation_folds": [
+    {
+      "fold": 1,
+      "train_engines": 80,
+      "validation_engines": 20
+    },
+    {
+      "fold": 2,
+      "train_engines": 80,
+      "validation_engines": 20
+    },
+    {
+      "fold": 3,
+      "train_engines": 80,
+      "validation_engines": 20
+    },
+    {
+      "fold": 4,
+      "train_engines": 80,
+      "validation_engines": 20
+    },
+    {
+      "fold": 5,
+      "train_engines": 80,
+      "validation_engines": 20
+    }
+  ],
   "selected_model": "random_forest",
   "test_engines": 100,
+  "test_target_note": "Official test RUL labels are uncapped; predictions are restricted to the training target range 0..125.",
   "test": {
-    "mae": 13.829253793872795,
-    "rmse": 18.87432287019144,
-    "nasa_score": 632.6058960951079
-  }
+    "mae": 13.883476287522,
+    "rmse": 18.966895989612535,
+    "r2": 0.7916790338536389,
+    "nasa_score": 641.8012516288896
+  },
+  "feature_importance_type": "impurity-based tree importance"
 }

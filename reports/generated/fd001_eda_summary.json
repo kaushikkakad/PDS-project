@@ -1,0 +1,54 @@
+{
+  "dataset": "NASA C-MAPSS FD001 training trajectories",
+  "rows": 20631,
+  "engines": 100,
+  "official_test_rows": 13096,
+  "official_test_engines": 100,
+  "official_test_rul_uncapped_min_median_max": [
+    7.0,
+    86.0,
+    145.0
+  ],
+  "raw_input_features_excluding_engine_id_and_target": 25,
+  "derived_target_features": 1,
+  "raw_sensor_features": 21,
+  "operating_setting_features": 3,
+  "missing_cells": 0,
+  "duplicate_rows": 0,
+  "constant_sensors": [
+    "sensor_5",
+    "sensor_16",
+    "sensor_10",
+    "sensor_18",
+    "sensor_19",
+    "sensor_1"
+  ],
+  "variable_sensors": [
+    "sensor_9",
+    "sensor_14",
+    "sensor_4",
+    "sensor_3",
+    "sensor_17",
+    "sensor_7",
+    "sensor_12",
+    "sensor_2",
+    "sensor_11",
+    "sensor_20",
+    "sensor_21",
+    "sensor_13",
+    "sensor_8",
+    "sensor_15",
+    "sensor_6"
+  ],
+  "engine_length_cycles": {
+    "min": 128,
+    "median": 199.0,
+    "max": 362
+  },
+  "rul_capped_at_125_cycles": {
+    "min": 0,
+    "median": 103.0,
+    "max": 125,
+    "rows_at_cap": 8131
+  }
+}
